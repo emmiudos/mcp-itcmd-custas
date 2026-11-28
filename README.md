@@ -1,5 +1,7 @@
 # Em miúdos: ITCMD and court fees MCP server (Brazil)
 
+[![emmiudos/mcp-itcmd-custas MCP server](https://glama.ai/mcp/servers/emmiudos/mcp-itcmd-custas/badges/score.svg)](https://glama.ai/mcp/servers/emmiudos/mcp-itcmd-custas)
+
 MCP server that gives AI agents numbers checked against Brazil's official sources. Run it locally over stdio with one `npx` command (this repository), or connect to the hosted endpoint directly:
 
 - **ITCMD** (state estate and gift tax) for **18 states**: BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PR, RJ, RN, RS, SC, SP.
