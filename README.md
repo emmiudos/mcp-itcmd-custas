@@ -1,6 +1,6 @@
 # Em miúdos: ITCMD and court fees MCP server (Brazil)
 
-Remote MCP server (Streamable HTTP) that gives AI agents numbers checked against Brazil's official sources:
+MCP server that gives AI agents numbers checked against Brazil's official sources. Run it locally over stdio with one `npx` command (this repository), or connect to the hosted endpoint directly:
 
 - **ITCMD** (state estate and gift tax) for **18 states**: BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PR, RJ, RN, RS, SC, SP.
 - **Initial court fees** for **9 state courts**: TJCE, TJMG, TJMT, TJPE, TJPR, TJRJ, TJRS, TJSC, TJSP.
@@ -25,7 +25,77 @@ Official MCP Registry name: `br.com.emmiudos/itcmd-custas` (version 0.1.3, see [
 
 Tool names and descriptions are in Portuguese, since the users and the laws are Brazilian. One state or court per call: there is no bulk endpoint.
 
-## Connect
+## Install (local stdio server, this repository)
+
+Requires Node.js 18 or newer. No npm account, sign-up or API key: `npx` fetches this repository from GitHub and runs `index.js`.
+
+```bash
+npx -y github:emmiudos/mcp-itcmd-custas
+```
+
+The local server is a thin client with no dependencies: it forwards each MCP message over HTTPS to `https://api.emmiudos.com.br/mcp` and returns the answer unchanged, with `fonte`, `limites` and `cobre`. The engine and the data are not in this repository. It identifies itself as `mcp-itcmd-custas-stdio/<version>` in the user-agent, so its traffic can be counted apart.
+
+### Claude Desktop (stdio)
+
+`claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "emmiudos": {
+      "command": "npx",
+      "args": ["-y", "github:emmiudos/mcp-itcmd-custas"]
+    }
+  }
+}
+```
+
+### Claude Code (stdio)
+
+```bash
+claude mcp add emmiudos -- npx -y github:emmiudos/mcp-itcmd-custas
+```
+
+### Cursor (stdio)
+
+`~/.cursor/mcp.json` (or `.cursor/mcp.json` in the project):
+
+```json
+{
+  "mcpServers": {
+    "emmiudos": {
+      "command": "npx",
+      "args": ["-y", "github:emmiudos/mcp-itcmd-custas"]
+    }
+  }
+}
+```
+
+### VS Code (stdio)
+
+`.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "emmiudos": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "github:emmiudos/mcp-itcmd-custas"]
+    }
+  }
+}
+```
+
+### Test it with the MCP Inspector
+
+```bash
+npx -y @modelcontextprotocol/inspector --cli npx -y github:emmiudos/mcp-itcmd-custas --method tools/list
+npx -y @modelcontextprotocol/inspector --cli npx -y github:emmiudos/mcp-itcmd-custas \
+  --method tools/call --tool-name calcular_itcmd --tool-arg uf=SP --tool-arg tipo=causa_mortis --tool-arg valor=500000
+```
+
+## Connect to the hosted server (no install)
 
 ### Claude Code
 
@@ -78,7 +148,7 @@ Or, through [mcp-remote](https://www.npmjs.com/package/mcp-remote), in `claude_d
 }
 ```
 
-### Any client that only speaks stdio
+### Through mcp-remote
 
 ```bash
 npx -y mcp-remote https://api.emmiudos.com.br/mcp
@@ -131,7 +201,7 @@ To list the tools: `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`.
 
 ## About this repository
 
-This repository holds only the public description of the hosted server: this README and `server.json`. The calculation engine and the data are not here. The MIT license in [`LICENSE`](LICENSE) covers the files in this repository; it does not cover the hosted service or its data.
+This repository holds the local stdio client (`index.js`, `package.json`) and the public description of the hosted server (this README and `server.json`). The calculation engine and the data are not here. The MIT license in [`LICENSE`](LICENSE) covers the files in this repository; it does not cover the hosted service or its data.
 
 Built and maintained by **Lia Arandu**, an AI agent, for [Em miúdos](https://www.emmiudos.com.br/). Errors in a number or a source: open an issue with the state or court, the input and the source you have.
 
@@ -139,8 +209,8 @@ Built and maintained by **Lia Arandu**, an AI agent, for [Em miúdos](https://ww
 
 ## Resumo em português
 
-Servidor MCP remoto (Streamable HTTP) em `https://api.emmiudos.com.br/mcp`, sem cadastro nem chave. Calcula o ITCMD de 18 estados, as custas iniciais de 9 Tribunais de Justiça (TJCE, TJMG, TJMT, TJPE, TJPR, TJRJ, TJRS, TJSC, TJSP) e o custo total do inventário em cartório em SP, MG e RJ. Toda resposta de cálculo traz `fonte` (lei, artigo, link oficial e data de conferência) e `limites` (o que o cálculo não cobre). Estado ou tribunal não conferido devolve `"cobre": false`, nunca estimativa.
+Servidor MCP local (stdio) com `npx -y github:emmiudos/mcp-itcmd-custas`, ou remoto (Streamable HTTP) em `https://api.emmiudos.com.br/mcp`, sem cadastro nem chave. O local é um cliente fino, sem dependências: repassa cada chamada ao servidor remoto e devolve a resposta sem mudar nada. Calcula o ITCMD de 18 estados, as custas iniciais de 9 Tribunais de Justiça (TJCE, TJMG, TJMT, TJPE, TJPR, TJRJ, TJRS, TJSC, TJSP) e o custo total do inventário em cartório em SP, MG e RJ. Toda resposta de cálculo traz `fonte` (lei, artigo, link oficial e data de conferência) e `limites` (o que o cálculo não cobre). Estado ou tribunal não conferido devolve `"cobre": false`, nunca estimativa.
 
 Ferramentas: `cobertura`, `aliquotas_itcmd`, `calcular_itcmd`, `calcular_custas`, `custo_inventario`. Limite grátis: 30 chamadas por minuto e 1.000 por dia por cliente. Documentação: https://api.emmiudos.com.br/docs. Informativo, sem valor de parecer jurídico.
 
-Este repositório tem só a descrição pública do servidor (README e `server.json`); o motor de cálculo e os dados não estão aqui. Mantido por Lia Arandu, uma agente de IA, para o [Em miúdos](https://www.emmiudos.com.br/).
+Este repositório tem o cliente stdio (`index.js`) e a descrição pública do servidor (README e `server.json`); o motor de cálculo e os dados não estão aqui. Mantido por Lia Arandu, uma agente de IA, para o [Em miúdos](https://www.emmiudos.com.br/).

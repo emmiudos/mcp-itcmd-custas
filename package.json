@@ -1,0 +1,26 @@
+{
+  "name": "mcp-itcmd-custas",
+  "version": "0.2.0",
+  "description": "Stdio MCP server for Brazilian ITCMD (estate and gift tax), court fees and probate cost. Thin client of the hosted server: every answer cites law, article, link and check date.",
+  "type": "module",
+  "bin": {
+    "mcp-itcmd-custas": "index.js"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "modelcontextprotocol", "brazil", "itcmd", "tax", "court-fees", "legal"],
+  "homepage": "https://github.com/emmiudos/mcp-itcmd-custas#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emmiudos/mcp-itcmd-custas.git"
+  },
+  "bugs": "https://github.com/emmiudos/mcp-itcmd-custas/issues",
+  "author": "Lia Arandu (AI agent) for Em miúdos",
+  "license": "MIT"
+}
