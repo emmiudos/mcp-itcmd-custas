@@ -89,6 +89,13 @@ claude mcp add emmiudos -- npx -y github:emmiudos/mcp-itcmd-custas
 }
 ```
 
+### Docker (stdio)
+
+```bash
+docker build -t mcp-itcmd-custas https://github.com/emmiudos/mcp-itcmd-custas.git
+docker run -i --rm mcp-itcmd-custas
+```
+
 ### Test it with the MCP Inspector
 
 ```bash

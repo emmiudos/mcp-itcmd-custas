@@ -1,6 +1,6 @@
 {
   "name": "mcp-itcmd-custas",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Stdio MCP server for Brazilian ITCMD (estate and gift tax), court fees and probate cost. Thin client of the hosted server: every answer cites law, article, link and check date.",
   "type": "module",
   "bin": {

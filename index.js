@@ -6,7 +6,7 @@
 
 import { createInterface } from 'node:readline';
 
-const VERSION = '0.2.0';
+const VERSION = '0.2.1';
 const ENDPOINT = process.env.EMMIUDOS_MCP_URL || 'https://api.emmiudos.com.br/mcp';
 const USER_AGENT = `mcp-itcmd-custas-stdio/${VERSION} (+https://github.com/emmiudos/mcp-itcmd-custas)`;
 const TIMEOUT_MS = 30000;
