@@ -11,7 +11,7 @@ Every calculation returns a `fonte` object (law, article, official link, date th
 **Endpoint:** `https://api.emmiudos.com.br/mcp`
 No sign-up, no API key, no session. Protocol versions 2026-07-28, 2025-11-25, 2025-06-18 and 2025-03-26.
 
-Official MCP Registry name: `br.com.emmiudos/itcmd-custas` (see [`server.json`](server.json)).
+Official MCP Registry name: `br.com.emmiudos/itcmd-custas` (version 0.1.3, see [`server.json`](server.json)).
 
 ## Tools
 
